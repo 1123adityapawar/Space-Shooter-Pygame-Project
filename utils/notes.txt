@@ -1,0 +1,16 @@
+1. midbottom, midtop :
+
+    Every object has 9 anchor points
+
+    topleft       top        topright
+    ●-----------●-----------●
+    |                       |
+    |                       |
+    left         center       right
+    |                       |
+    |                       |
+    ●-----------●-----------●
+    bottomleft   bottom    bottomright
+
+    midtop = the middle point of the top edge.
+    midbottom = the middle point of the bottom edge

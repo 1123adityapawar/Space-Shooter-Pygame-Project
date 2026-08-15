@@ -3,7 +3,7 @@ import sys
 import os
 import random 
 
-from utils.classes import Rock
+from utils.classes import Rock, Laser
 
 file_path = os.path.abspath(__file__) #Absolute path of main.py
 dir_path = os.path.dirname(file_path) #Directory path of main.py
@@ -30,6 +30,7 @@ bkg = pygame.image.load(bkg_path).convert_alpha()
 bkg = pygame.transform.scale(bkg, (GAME_WIDTH, GAME_HEIGHT)) #scales the bkg image to 600x1080 resolution
 
 game_exit = False
+game_lost = False
 
 
 # SPACESHIP
@@ -55,6 +56,14 @@ rocks = [] # is an empty array
 last_rock_spawn = 0
 rock_spawn_delay = 1000 #in milliseconds, every 1sec rock will spawn
 
+
+# LASER
+laser_path = os.path.join(dir_path, "assets", "laser.png")
+laser = pygame.image.load(laser_path).convert_alpha()
+laser = pygame.transform.scale(laser, (int(0.12*GAME_WIDTH), int(0.10*GAME_HEIGHT))) # 12% of game_w and 10% of game_h
+lasers = [] # empty array
+
+
 # GAME LOOP
 while not game_exit :
 
@@ -66,6 +75,11 @@ while not game_exit :
         for event in pygame.event.get(): 
                 if event.type == pygame.QUIT:
                         game_exit = True #exits while loop
+
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                        if event.button == 1 : # 1 means left mouse button
+                                new_laser = Laser(laser, spaceship_rect)
+                                lasers.append(new_laser)
 
 
         # SPACESHIP MOVEMENT    
@@ -96,13 +110,22 @@ while not game_exit :
 
                 # Resets/Restarts the game loop
                 if r.rect.bottom >= GAME_HEIGHT - 100 :
-                        rocks.clear() #empties the array
+                        game_lost = True
 
-                        spaceship_rect.centerx = (GAME_LEFT + GAME_RIGHT) // 2
-                        spaceship_rect.bottom = screen_h - 20
+        for l in lasers :
+                l.update(dt)
+                l.draw(screen)
 
-                        last_rock_spawn = current_time
+        if game_lost == True :
+                rocks.clear() #empties the array
+                lasers.clear()
+                
+                spaceship_rect.centerx = (GAME_LEFT + GAME_RIGHT) // 2
+                spaceship_rect.bottom = screen_h - 20
+                
+                last_rock_spawn = current_time
 
+                game_lost = False
 
         pygame.display.flip() #refreshes the screen with all the updated blits in the current frame
 
