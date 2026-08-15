@@ -64,6 +64,10 @@ laser = pygame.transform.scale(laser, (int(0.12*GAME_WIDTH), int(0.10*GAME_HEIGH
 lasers = [] # empty array
 
 
+# SCORE VARIABLES
+score = 0
+
+
 # GAME LOOP
 while not game_exit :
 
@@ -72,6 +76,26 @@ while not game_exit :
 
         current_time = pygame.time.get_ticks()
 
+        lasers_to_remove = [] #Temporary lists to store objects that need to be removed this frame
+        rocks_to_remove = []
+
+        # TO CHECK GAME STATE
+        if game_lost == True :
+                rocks.clear() #empties the array
+                lasers.clear()
+                        
+                spaceship_rect.centerx = (GAME_LEFT + GAME_RIGHT) // 2
+                spaceship_rect.bottom = screen_h - 20
+                        
+                last_rock_spawn = current_time
+
+                print(f"Score: {score}")
+                score = 0 #resets game score
+
+                game_lost = False
+
+
+        # TO CHECK KB AND MOUSE EVENTS
         for event in pygame.event.get(): 
                 if event.type == pygame.QUIT:
                         game_exit = True #exits while loop
@@ -104,28 +128,43 @@ while not game_exit :
         screen.blit(bkg, (GAME_LEFT,0))
         screen.blit(spaceship, spaceship_rect) #Draws/copies the spaceship image onto the screen at the pos stored in spaceship_rect
 
+
+        # TO MOVE AND BLIT ROCKS
         for r in rocks :
                 r.update(dt)
-                r.draw(screen)
 
                 # Resets/Restarts the game loop
                 if r.rect.bottom >= GAME_HEIGHT - 100 :
                         game_lost = True
+                        continue
 
+                r.draw(screen)
+                #pygame.draw.rect(screen, (255, 0, 0), r.rect, 2) #for debugging
+               
+
+        # TO MOVE AND BLIT LASERS
         for l in lasers :
                 l.update(dt)
                 l.draw(screen)
+                #pygame.draw.rect(screen, (0, 255, 0), l.rect, 2) #for debugging
 
-        if game_lost == True :
-                rocks.clear() #empties the array
-                lasers.clear()
-                
-                spaceship_rect.centerx = (GAME_LEFT + GAME_RIGHT) // 2
-                spaceship_rect.bottom = screen_h - 20
-                
-                last_rock_spawn = current_time
+        # TO CHECK LASER AND ROCK COLLISION (nested loop)
+        for l in lasers :
+                for r in rocks :
+                        if l.rect.colliderect(r.rect): #checks if laser rect is colliding with rock rect
+                                lasers_to_remove.append(l) #stores the actual data item, not index
+                                rocks_to_remove.append(r)
+                                score += 10
+                                break #stop checking this laser for other rocks, stops the rocks loop
 
-                game_lost = False
+        # LASER/ROCK COLLISION OUTCOME
+        for l in lasers_to_remove :
+                lasers.remove(l) # .remove() deletes by checking value of data item, not index
+        
+        for r in rocks_to_remove :
+                rocks.remove(r)
+
+
 
         pygame.display.flip() #refreshes the screen with all the updated blits in the current frame
 

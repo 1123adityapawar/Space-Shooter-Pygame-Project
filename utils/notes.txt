@@ -14,3 +14,30 @@
 
     midtop = the middle point of the top edge.
     midbottom = the middle point of the bottom edge
+
+
+2. append(), remove(), pop() :
+
+    .append() stores the actual data item
+    .remove() deletes by checking values of data items, not their index
+    .pop() deletes by index
+
+
+3. self.rect.inflate(width, height) :
+    Adjusts the size of the rect
+    Eg :-
+        self.rect.inflate(10,10) -> increases width and height by 10
+        self.rect.inflate(-10,-10) -> decreases width and height by 10
+
+
+4. pygame.draw.rect Syntax :
+    pygame.draw.rect(screen, (r,g,b), (x,y), thickness)
+
+
+5. When we use self.rect = self.image.get_rect(), we create a Rect with the same dimensions as our image (including transparent areas).
+   When we use self.rect.inflate() to decrease its size, only the Rect becomes smaller; the image remains the same size.
+   screen.blit(self.image, self.rect) uses the Rect's top-left corner as the position where the image starts drawing, 
+   so the full-size image can seep outside the smaller Rect.
+   To fix this, we create a temporary image_rect which has the same dimensions as the image and align its center with the smaller self.rect's center:
+
+            image_rect = self.image.get_rect(center=self.rect.center)
