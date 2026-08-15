@@ -105,6 +105,11 @@ while not game_exit :
                                 new_laser = Laser(laser, spaceship_rect)
                                 lasers.append(new_laser)
 
+                if event.type == pygame.KEYDOWN: #option keybind (space) to shoot lasers instead of using LMB
+                        if event.key == pygame.K_SPACE: 
+                                new_laser = Laser(laser, spaceship_rect)
+                                lasers.append(new_laser)
+                                
 
         # SPACESHIP MOVEMENT    
         keys = pygame.key.get_pressed() #checks the current state of each key in keyboard
