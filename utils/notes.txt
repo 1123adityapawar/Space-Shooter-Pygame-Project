@@ -41,3 +41,14 @@
    To fix this, we create a temporary image_rect which has the same dimensions as the image and align its center with the smaller self.rect's center:
 
             image_rect = self.image.get_rect(center=self.rect.center)
+
+6. pygame.draw.line Syntax :
+    pygame.draw.line(screen, (r,g,b), (x1,y1), (x2,y2), thickness)
+
+7. All steps needed to render text on screen :
+    font_path = os.path.join("abc.ttf")
+    font_size = int(value) #always typecaste to int
+    font = pygame.font.Font(font_path, font_size)
+    
+    font_display = font.render(text, antialiasing, color)
+    screen.blit(font_display, (x,y))

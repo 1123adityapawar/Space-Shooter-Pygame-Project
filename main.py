@@ -54,7 +54,7 @@ rock = pygame.image.load(rock_path).convert_alpha()
 #Rock spawning
 rocks = [] # is an empty array
 last_rock_spawn = 0
-rock_spawn_delay = 1000 #in milliseconds, every 1sec rock will spawn
+rock_spawn_delay = 650 #in milliseconds, every 0.65sec rock will spawn
 
 
 # LASER
@@ -66,6 +66,9 @@ lasers = [] # empty array
 
 # SCORE VARIABLES
 score = 0
+font_path = os.path.join(dir_path ,"fonts", "vcr.ttf")
+font_size = int(GAME_HEIGHT*0.05) # 5% of game height
+font = pygame.font.Font(font_path, font_size)
 
 
 # GAME LOOP
@@ -89,7 +92,6 @@ while not game_exit :
                         
                 last_rock_spawn = current_time
 
-                print(f"Score: {score}")
                 score = 0 #resets game score
 
                 game_lost = False
@@ -130,6 +132,7 @@ while not game_exit :
 
         # DRAW OBJECTS/SPRITES 
         #screen.blit(image, (x,y)) draws an image on the screen
+        screen.fill((0,0,0)) #fills entire screen to black, not js game screen, helps update score which is outside game screen
         screen.blit(bkg, (GAME_LEFT,0))
         screen.blit(spaceship, spaceship_rect) #Draws/copies the spaceship image onto the screen at the pos stored in spaceship_rect
 
@@ -139,7 +142,7 @@ while not game_exit :
                 r.update(dt)
 
                 # Resets/Restarts the game loop
-                if r.rect.bottom >= GAME_HEIGHT - 100 :
+                if r.rect.bottom >= GAME_HEIGHT - 130 :
                         game_lost = True
                         continue
 
@@ -159,7 +162,7 @@ while not game_exit :
                         if l.rect.colliderect(r.rect): #checks if laser rect is colliding with rock rect
                                 lasers_to_remove.append(l) #stores the actual data item, not index
                                 rocks_to_remove.append(r)
-                                score += 10
+                                score += 5
                                 break #stop checking this laser for other rocks, stops the rocks loop
 
         # LASER/ROCK COLLISION OUTCOME
@@ -169,7 +172,12 @@ while not game_exit :
         for r in rocks_to_remove :
                 rocks.remove(r)
 
+        # DRAWING DANGER LINE
+        pygame.draw.line(screen, (255,0,0), (GAME_LEFT, GAME_HEIGHT-130), (GAME_RIGHT, GAME_HEIGHT-130), 2)
 
+        # DISPLAYING SCORE 
+        display_score = font.render(f"Score: {score}", True, "white") #font.render(text, antialias, color)
+        screen.blit(display_score, (screen_w*0.05, screen_h*0.05))
 
         pygame.display.flip() #refreshes the screen with all the updated blits in the current frame
 
