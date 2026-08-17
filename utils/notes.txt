@@ -42,8 +42,10 @@
 
             image_rect = self.image.get_rect(center=self.rect.center)
 
+
 6. pygame.draw.line Syntax :
     pygame.draw.line(screen, (r,g,b), (x1,y1), (x2,y2), thickness)
+
 
 7. All steps needed to render text on screen :
     font_path = os.path.join("abc.ttf")
@@ -52,3 +54,13 @@
     
     font_display = font.render(text, antialiasing, color)
     screen.blit(font_display, (x,y))
+
+
+8. a/b gives float
+   a//b gives int (rounds off the float)
+
+
+9. Pygame alpha is 0–255, not 0–100:
+        0 → completely transparent
+        255 → completely opaque
+        128 → roughly 50% transparen

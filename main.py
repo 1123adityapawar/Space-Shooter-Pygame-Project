@@ -4,6 +4,7 @@ import os
 import random 
 
 from utils.classes import Rock, Laser
+from ui.game_screens import start_screen
 
 file_path = os.path.abspath(__file__) #Absolute path of main.py
 dir_path = os.path.dirname(file_path) #Directory path of main.py
@@ -40,7 +41,7 @@ spaceship = pygame.image.load(spaceship_path).convert_alpha() #convert_alpha() k
 #get_rect() adds a rectangle around our sprite holding its dimensions and position
 spaceship_rect = spaceship.get_rect() 
 
-#Setting positions
+#Setting Spaceship position
 spaceship_rect.centerx = (GAME_LEFT+GAME_RIGHT)//2 #places spaceship at the centre of game screen, centrex controls horizontal center
 spaceship_rect.bottom = screen_h - 20
 
@@ -66,13 +67,23 @@ lasers = [] # empty array
 
 # SCORE VARIABLES
 score = 0
-font_path = os.path.join(dir_path ,"fonts", "vcr.ttf")
-font_size = int(GAME_HEIGHT*0.05) # 5% of game height
-font = pygame.font.Font(font_path, font_size)
+score_font_path = os.path.join(dir_path ,"fonts", "vcr.ttf")
+score_font_size = int(GAME_HEIGHT*0.05) # 5% of game height
+score_font = pygame.font.Font(score_font_path, score_font_size)
 
+
+# START SCREEN 
+menu_font_path = os.path.join(dir_path ,"fonts", "pixellari.ttf")
+menu_font_size = int(GAME_HEIGHT*0.025) # 2.5% of game height
+menu_font = pygame.font.Font(menu_font_path, menu_font_size)
+start_menu = True
 
 # GAME LOOP
 while not game_exit :
+
+        if start_menu == True :
+                start_screen(screen, screen_h, screen_w, GAME_LEFT, GAME_RIGHT, bkg, menu_font)
+                start_menu = False
 
         dt = clock.tick(fps)/1000 # 1000ms = 1 sec
         #gives the amt of time passed since the previous frame
@@ -176,7 +187,7 @@ while not game_exit :
         pygame.draw.line(screen, (255,0,0), (GAME_LEFT, GAME_HEIGHT-130), (GAME_RIGHT, GAME_HEIGHT-130), 2)
 
         # DISPLAYING SCORE 
-        display_score = font.render(f"Score: {score}", True, "white") #font.render(text, antialias, color)
+        display_score = score_font.render(f"Score: {score}", True, "white") #font.render(text, antialias, color)
         screen.blit(display_score, (screen_w*0.05, screen_h*0.05))
 
         pygame.display.flip() #refreshes the screen with all the updated blits in the current frame
