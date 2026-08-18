@@ -63,4 +63,13 @@
 9. Pygame alpha is 0–255, not 0–100:
         0 → completely transparent
         255 → completely opaque
-        128 → roughly 50% transparen
+        128 → roughly 50% transparent
+
+
+10. The pygame.time.get_ticks() tracks time of the entire program runtime so if you stay 
+    at a menu screen for too long, the dt increases massively, hence we have to recheck 
+    the pygame.time.get_ticks() when we come out of menu screen or the massive dt will lead
+    for the rock to fall at such a speed that we'll directly lose as soon as we click Enter 
+
+    Same goes for clock.tick() it checks time between two frames in main.py, the more you are in
+    menu screen higher the value gets, hence we recheck it too.

@@ -4,7 +4,7 @@ import os
 import random 
 
 from utils.classes import Rock, Laser
-from ui.game_screens import start_screen
+from ui.game_screens import start_screen, game_over_screen
 
 file_path = os.path.abspath(__file__) #Absolute path of main.py
 dir_path = os.path.dirname(file_path) #Directory path of main.py
@@ -84,6 +84,8 @@ while not game_exit :
         if start_menu == True :
                 start_screen(screen, screen_h, screen_w, GAME_LEFT, GAME_RIGHT, bkg, menu_font)
                 start_menu = False
+                last_rock_spawn = pygame.time.get_ticks()
+                clock.tick()
 
         dt = clock.tick(fps)/1000 # 1000ms = 1 sec
         #gives the amt of time passed since the previous frame
@@ -103,9 +105,14 @@ while not game_exit :
                         
                 last_rock_spawn = current_time
 
+
+                game_over_screen(screen, screen_h, screen_w, GAME_LEFT, GAME_RIGHT, bkg, menu_font, score)
                 score = 0 #resets game score
 
                 game_lost = False
+
+                last_rock_spawn = pygame.time.get_ticks()
+                clock.tick()
 
 
         # TO CHECK KB AND MOUSE EVENTS

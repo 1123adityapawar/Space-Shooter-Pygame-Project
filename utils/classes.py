@@ -16,7 +16,7 @@ class Rock :
             game_left,
             game_right - self.rect.width
         ) #randomizes x-coordinate of rock spawn between the game screen
-        self.rect.y = 0 #remains zero since the rock should only spawn at top of the screen
+        self.rect.y = -100 #remains -100 since the rock should only spawn at above top of the screen
 
         #Movement
         self.speed = random.randint(250,500) #so the speed varies for each rock
