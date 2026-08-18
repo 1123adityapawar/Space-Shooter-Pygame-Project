@@ -64,6 +64,7 @@ def game_over_screen(screen, screen_h, screen_w, GAME_LEFT, GAME_RIGHT, bkg, fon
                 if event.key == pygame.K_RETURN : # K_RETURN stands for Enter key on KB
                     menu_exit = True
 
+        screen.fill((0,0,0))
         screen.blit(bkg, (GAME_LEFT,0))
         
         display_text1 = font.render("GAME OVER", True, "red")
