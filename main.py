@@ -1,7 +1,6 @@
 import pygame
 import sys
 import os
-import random 
 
 from utils.classes import Rock, Laser
 from ui.game_screens import start_screen, game_over_screen
